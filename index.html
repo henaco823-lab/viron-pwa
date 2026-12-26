@@ -2,27 +2,40 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b2e23">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081426">
 <meta name="description" content="VIRON — اپلیکیشن کنترل دزدگیر سیم‌کارتی">
 <title>VIRON | ویرون</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VIRON">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
-  --green:#8dc63f; --green2:#a6ce39; --green-dark:#0b2e23; --green-deep:#071f18;
-  --ink:#12312a; --muted:#6b7d76; --offwhite:#f7f8ef; --card:#ffffff;
-  --line:#e3e9d8; --red:#e23b3b; --amber:#e8a33d; --radius:18px;
-  --shadow:0 10px 30px rgba(11,46,35,.10);
+  --green:#2dd4bf; --green2:#22d3ee; --green-dark:#0c1e38; --green-deep:#050e1f;
+  --ink:#e8f1fc; --muted:#93a9c4; --offwhite:#081426; --card:#0f2242;
+  --line:#1e3a5f; --red:#fb5e5e; --amber:#f5b64c; --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#dfe8d8;color:var(--ink);min-height:100vh}
+html{scroll-behavior:smooth;touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,a,.keypad button,.rkey{touch-action:manipulation}
+body{font-size:15px}
+.shield-badge svg{width:62%;height:62%;display:block}
+.keypad,.pin-dots,.pad4,.code-box{direction:ltr}
+.back-bar{position:sticky;top:0;z-index:40;padding:calc(6px + env(safe-area-inset-top)) 2px 10px;background:linear-gradient(180deg,var(--offwhite) 75%,transparent)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.back-btn:active{transform:scale(.97);background:#14304f}
+.remote-led{width:18px;height:18px;border-radius:50%;background:#14532d;margin:0 auto 8px;border:2px solid #052e16;transition:.15s}
+.remote-led.lit{background:#39ff6a;box-shadow:0 0 16px #39ff6a,0 0 6px #39ff6a}
+.remote .lcd.lit{background:#062e12!important;color:#39ff88!important;box-shadow:0 0 18px rgba(57,255,106,.55)!important;border:1px solid #39ff88}
+details.acc[open] .acc-body{animation:slideDown .38s cubic-bezier(.2,.9,.3,1)}
+details.acc[open] .remote{animation:remoteDrop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes remoteDrop{from{opacity:0;transform:translateY(-26px) scale(.96)}to{opacity:1;transform:none}}
+.zone-alert{border:2px solid #f87171;background:#33161d;border-radius:16px;padding:14px;margin-bottom:14px;display:none}
+.zone-alert.show{display:block;animation:fade .25s ease}
+input,select,textarea{font-size:16px!important}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#040a17;color:var(--ink);min-height:100vh}
 button{font-family:inherit;cursor:pointer;border:none}
 input,select{font-family:inherit}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--offwhite);position:relative;box-shadow:0 0 40px rgba(0,0,0,.18);overflow:hidden}
@@ -34,31 +47,31 @@ input,select{font-family:inherit}
 h1{font-size:26px;line-height:1.4}
 h2{font-size:20px;line-height:1.5}
 h3{font-size:16px;line-height:1.6}
-p{line-height:1.9;font-size:14px;color:#43584f}
+p{line-height:1.9;font-size:14px;color:#a8bed8}
 .small{font-size:12px;color:var(--muted);line-height:1.9}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--green2),var(--green));color:#0b2e23;box-shadow:0 8px 18px rgba(141,198,63,.35);transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--green2),var(--green));color:#03222e;box-shadow:0 8px 18px rgba(45,212,191,.35);transition:.2s}
 .btn:active{transform:scale(.98)}
-.btn.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
-.btn.dark{background:var(--green-dark);color:#eaf5d8;box-shadow:none}
-.btn.danger{background:#fdecec;color:#b42318;border:1.5px solid #f5c6c6;box-shadow:none}
+.btn.secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.dark{background:var(--green-dark);color:#d7f3ff;border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:#3a1620;color:#f87171;border:1.5px solid #8a3444;box-shadow:none}
 .btn.smallbtn{width:auto;padding:9px 14px;font-size:13px;border-radius:10px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink)}
-.field input,.field select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;outline:none;color:var(--ink)}
+.field input,.field select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#0a1c36;outline:none;color:var(--ink)}
 .field input:focus,.field select:focus{border-color:var(--green)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
-.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:#eef5dd;color:#3f6212;font-size:12px;font-weight:700}
-.chip.warn{background:#fef3c7;color:#92400e}
-.chip.err{background:#fee2e2;color:#991b1b}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;background:#0d2f3f;color:#5eead4;font-size:12px;font-weight:700}
+.chip.warn{background:#3a2a12;color:#fcd34d}
+.chip.err{background:#3a1620;color:#fca5a5}
 .logo{display:flex;align-items:center;gap:12px}
-.logo-badge{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,var(--green2),#6fa832);display:flex;align-items:center;justify-content:center;color:#fff;font-size:27px;font-weight:900;font-family:Arial,sans-serif;box-shadow:0 8px 18px rgba(141,198,63,.4);flex:none}
-.logo-name{font-family:Arial,sans-serif;font-weight:900;letter-spacing:3px;font-size:22px;color:var(--green-dark)}
+.logo-badge{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,var(--green2),#0e7490);display:flex;align-items:center;justify-content:center;color:#fff;font-size:27px;font-weight:900;font-family:Arial,sans-serif;box-shadow:0 8px 18px rgba(45,212,191,.4);flex:none}
+.logo-name{font-family:Arial,sans-serif;font-weight:900;letter-spacing:3px;font-size:22px;color:var(--ink)}
 [dir="ltr"] .logo-name{direction:ltr}
 .logo-sub{font-size:11px;color:var(--muted);letter-spacing:.5px}
 
 /* Splash */
-.splash-hero{background:radial-gradient(600px 300px at 50% -10%,#2e6b4f 0%,var(--green-dark) 55%,var(--green-deep) 100%);color:#eef7e0;border-radius:26px;padding:30px 20px 26px;text-align:center;position:relative;overflow:hidden}
-.splash-hero p{color:#bcd8b8}
+.splash-hero{background:radial-gradient(600px 300px at 50% -10%,#155e7a 0%,#0c2748 55%,var(--green-deep) 100%);color:#e6f4fc;border-radius:26px;padding:30px 20px 26px;text-align:center;position:relative;overflow:hidden}
+.splash-hero p{color:#9fc6e8}
 .waves{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
 .waves i{display:block;border:2px solid var(--green2);border-radius:50%;animation:wavePulse 2.2s infinite}
 .waves i:nth-child(1){width:22px;height:22px;animation-delay:0s}
@@ -71,7 +84,7 @@ p{line-height:1.9;font-size:14px;color:#43584f}
 .perm .ic{font-size:20px;width:34px;text-align:center;flex:none}
 .perm b{font-size:14px;display:block}
 .perm span{font-size:12px;color:var(--muted)}
-.switch{margin-inline-start:auto;flex:none;width:46px;height:26px;border-radius:999px;background:#d3ddd0;position:relative;transition:.2s}
+.switch{margin-inline-start:auto;flex:none;width:46px;height:26px;border-radius:999px;background:#233d5e;position:relative;transition:.2s}
 .switch:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .switch.on{background:var(--green)}
 .switch.on:after{transform:translateX(-20px)}
@@ -80,51 +93,51 @@ p{line-height:1.9;font-size:14px;color:#43584f}
 /* QR */
 #qrVideo{width:100%;border-radius:16px;background:#000;min-height:220px;object-fit:cover}
 .qr-frame{position:relative}
-.qr-frame:after{content:"";position:absolute;inset:14px;border:3px dashed rgba(166,206,57,.85);border-radius:12px;pointer-events:none}
+.qr-frame:after{content:"";position:absolute;inset:14px;border:3px dashed rgba(34,211,238,.9);border-radius:12px;pointer-events:none}
 .code-box{display:flex;gap:8px;justify-content:center;margin:16px 0}
-.code-box input{width:44px;height:54px;text-align:center;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fff}
-.sms-sim{background:#e9fbe7;border:1px solid #bfe3b4;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.9;color:#24501c}
+.code-box input{width:44px;height:54px;text-align:center;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#0a1c36;color:var(--ink)}
+.sms-sim{background:#0b2e2a;border:1px solid #1d5c52;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.9;color:#99f6e4}
 
 /* PIN */
 .pin-dots{display:flex;gap:12px;justify-content:center;margin:20px 0}
 .pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--green);background:transparent}
 .pin-dots i.fill{background:var(--green)}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}
-.keypad button{height:62px;border-radius:50%;font-size:22px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.keypad button{height:62px;border-radius:50%;font-size:22px;font-weight:800;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
 .keypad button:active{background:var(--green2)}
 
 /* Dashboard header */
-.dash-head{background:linear-gradient(150deg,#123f30,var(--green-dark));color:#eef7e0;border-radius:0 0 26px 26px;padding:20px 18px 22px;margin:-22px -18px 16px;position:relative;overflow:hidden}
-.dash-head .logo-name{color:#eaf5d8}
-.icon-btn{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);color:#eaf5d8;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dash-head{background:linear-gradient(150deg,#0d2a4d,var(--green-dark));color:#e6f4fc;border-radius:0 0 26px 26px;padding:20px 18px 22px;margin:-22px -18px 16px;position:relative;overflow:hidden}
+.dash-head .logo-name{color:#e6f4fc}
+.icon-btn{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);color:#d7f3ff;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .icon-btn:active{background:rgba(255,255,255,.25)}
-.status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(141,198,63,.18);border:1px solid rgba(166,206,57,.5);color:#cdeeb0;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(45,212,191,.15);border:1px solid rgba(94,234,212,.45);color:#99f6e4;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
 .status-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green2);animation:wavePulse 1.6s infinite}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.tile{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;transition:.15s}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;transition:.15s}
 .tile:active{transform:scale(.97)}
 .tile .tic{font-size:30px;display:block;margin-bottom:6px}
 .tile b{font-size:15px;display:block}
 .tile span{font-size:11px;color:var(--muted)}
-.tile.armed{border-color:var(--green);background:#f2fbe3}
-.tile.silent-active{border-color:var(--amber);background:#fffbeb}
-.zone-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;margin:0 0 8px 6px}
-.zone-chip.open{border-color:#f0b4b4;background:#fff5f5;color:#991b1b}
+.tile.armed{border-color:var(--green);background:#0a2e35}
+.tile.silent-active{border-color:var(--amber);background:#33270e}
+.zone-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;font-weight:700;margin:0 0 8px 6px}
+.zone-chip.open{border-color:#8a3444;background:#33161d;color:#fca5a5}
 .zone-chip .zdot{width:9px;height:9px;border-radius:50%;background:var(--green)}
 .zone-chip.open .zdot{background:var(--red)}
-.seg{display:flex;background:#e7edda;border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;padding:10px;border-radius:9px;font-weight:700;font-size:13px;background:transparent;color:#5a6d62}
-.seg button.on{background:#fff;color:var(--green-dark);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.seg{display:flex;background:#0a1a33;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px;border-radius:9px;font-weight:700;font-size:13px;background:transparent;color:#8fa6bf}
+.seg button.on{background:#0e3a56;color:#7ef0d4;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 
 /* Parking remote */
-details.acc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
 details.acc>summary{padding:16px 18px;font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
 details.acc>summary::-webkit-details-marker{display:none}
 details.acc>summary .chev{margin-inline-start:auto;transition:.25s;color:var(--muted)}
 details.acc[open]>summary .chev{transform:rotate(180deg)}
 .acc-body{padding:4px 18px 18px}
-.remote{width:176px;margin:8px auto 4px;background:linear-gradient(160deg,#2b3a34,#131f1a);border-radius:46px;padding:20px 14px 24px;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 16px 28px rgba(0,0,0,.3);text-align:center;position:relative}
-.remote.r2{background:linear-gradient(160deg,#7a3b2e,#3d1d16)}
+.remote{width:190px;margin:8px auto 4px;background:linear-gradient(165deg,#3d4f46,#15231d 55%,#0b1712);border-radius:52px;padding:22px 16px 26px;border:1px solid rgba(45,212,191,.4);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 14px rgba(0,0,0,.45),0 18px 34px rgba(0,0,0,.5);text-align:center;position:relative}
+.remote.r2{background:linear-gradient(165deg,#274b73,#13283f 55%,#0a1626)}
 .remote .lcd{background:#3a0d0d;color:#5b2323;border-radius:8px;padding:8px 6px;font-family:"Courier New",monospace;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:16px;transition:.15s;min-height:34px;display:flex;align-items:center;justify-content:center}
 .remote .lcd.lit{background:#ff2d2d;color:#fff;box-shadow:0 0 18px rgba(255,45,45,.8)}
 .remote-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center}
@@ -132,51 +145,51 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 .rkey:active{transform:translateY(3px);box-shadow:0 1px 0 #6d7d6a}
 .rkey.d{grid-column:2}
 .rkey.e{grid-column:2}
-.remote .rlabel{color:#9db8a8;font-size:10px;margin-top:12px;letter-spacing:2px;font-family:Arial}
+.remote .rlabel{color:#8fa6bf;font-size:10px;margin-top:12px;letter-spacing:2px;font-family:Arial}
 
 /* Relays */
-.relay{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fff}
-.relay.on{border-color:var(--green);background:#f4fbe9}
+.relay{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card)}
+.relay.on{border-color:var(--green);background:#0a2e35}
 .relay-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .relay-head b{font-size:15px}
-.badge-on{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#e2e8f0;color:#64748b}
-.relay.on .badge-on{background:var(--green);color:#fff}
+.badge-on{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:#1e3a5f;color:#93a9c4}
+.relay.on .badge-on{background:var(--green);color:#03222e}
 .timer-fields{display:none;gap:8px;margin-top:10px}
 .timer-fields.show{display:grid;grid-template-columns:1fr 1fr 1fr}
 .timer-fields input{padding:10px;text-align:center;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:700;width:100%}
-.countdown{font-family:"Courier New",monospace;font-weight:800;color:#b45309;font-size:15px}
+.countdown{font-family:"Courier New",monospace;font-weight:800;color:#fbbf24;font-size:15px}
 
 /* Installer */
-.lcd-box{background:linear-gradient(180deg,#b9d189,#9fbf6d);border:3px solid #334155;border-radius:12px;padding:12px 14px;min-height:86px;font-family:"Courier New",monospace;color:#1c2b12;box-shadow:inset 0 3px 10px rgba(0,0,0,.25);margin-bottom:14px}
+.lcd-box{background:linear-gradient(180deg,#0b3d4d,#072a38);border:3px solid #1e3a5f;border-radius:12px;padding:12px 14px;min-height:86px;font-family:"Courier New",monospace;color:#a5f3fc;box-shadow:inset 0 3px 10px rgba(0,0,0,.5);margin-bottom:14px}
 .lcd-box .l1{font-size:17px;font-weight:800;letter-spacing:1px}
 .lcd-box .l2{font-size:12px;opacity:.85;margin-top:4px;word-break:break-all}
 .pad4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .pad4 button{height:54px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:17px;font-weight:800;color:var(--ink)}
 .pad4 button:active{background:var(--green2)}
-.pad4 button.wide{grid-column:span 2;background:var(--green-dark);color:#eaf5d8;border-color:var(--green-dark)}
-.pad4 button.red{background:#fdecec;color:#b42318;border-color:#f5c6c6}
+.pad4 button.wide{grid-column:span 2;background:#0e3a56;color:#d7f3ff;border-color:var(--green)}
+.pad4 button.red{background:#3a1620;color:#f87171;border-color:#8a3444}
 
 /* Settings */
 .set-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .set-row:last-child{border-bottom:none}
 .set-row .grow{flex:1}
-.mini-btn{padding:7px 12px;border-radius:9px;background:#eef5dd;color:#3f6212;font-size:12px;font-weight:800}
-.mini-btn.red{background:#fee2e2;color:#991b1b}
-.toast{position:fixed;bottom:22px;inset-inline:18px;max-width:444px;margin:0 auto;background:var(--green-dark);color:#eaf5d8;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.8;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none}
+.mini-btn{padding:7px 12px;border-radius:9px;background:#0d2f3f;color:#5eead4;font-size:12px;font-weight:800}
+.mini-btn.red{background:#3a1620;color:#fca5a5}
+.toast{position:fixed;bottom:22px;inset-inline:18px;max-width:444px;margin:0 auto;background:#0e3a56;color:#d7f3ff;border:1px solid #1d5c52;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.8;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none}
 .toast.show{display:block;animation:fade .25s ease}
-.toast.err{background:#7f1d1d}
-.log-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:12px}
-.log-item code{direction:ltr;display:inline-block;background:#eef2e4;padding:2px 8px;border-radius:7px;font-weight:700;color:#334155;word-break:break-all}
+.toast.err{background:#4a1620}
+.log-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#0b1c36;font-size:12px}
+.log-item code{direction:ltr;display:inline-block;background:#12294b;padding:2px 8px;border-radius:7px;font-weight:700;color:#bcd8f5;word-break:break-all}
 .bottom-nav{position:fixed;bottom:0;inset-inline:0;display:none;justify-content:center;z-index:50}
 .bottom-nav.show{display:flex}
-.bottom-nav .bar{width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav .bar{width:100%;max-width:480px;background:#0a1a33;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottom-nav button{background:none;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
 .bottom-nav button .ni{font-size:19px}
-.bottom-nav button.on{color:#4d7c0f}
+.bottom-nav button.on{color:#2dd4bf}
 .center{text-align:center}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 .hidden{display:none!important}
-.progress{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress{height:8px;background:#1e3a5f;border-radius:99px;overflow:hidden;margin:10px 0}
 .progress i{display:block;height:100%;background:var(--green);width:0;transition:.3s}
 @media(min-width:520px){body{padding:18px 0}.app{border-radius:28px;min-height:calc(100vh - 36px)}}
 </style>
@@ -187,8 +200,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 <!-- ============ 1) SPLASH + PERMISSIONS ============ -->
 <section class="screen active" id="scr-splash">
   <div class="logo mb">
-    <div class="logo-badge">V</div>
-    <div><div class="logo-name">VIRON</div><div class="logo-sub" data-fa="امنیت هوشمند سیم‌کارتی" data-en="Smart SIM Alarm Control">امنیت هوشمند سیم‌کارتی</div></div>
+    <div class="logo-badge shield-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><div class="logo-name">VIRON</div><div class="logo-sub" data-fa="امنیت هوشمند سیم‌کارتی 🛡️" data-en="Smart SIM Alarm Control 🛡️">امنیت هوشمند سیم‌کارتی 🛡️</div></div>
     <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()" id="langBtnSplash">EN | فارسی</button>
   </div>
 
@@ -216,6 +229,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 2) DEVICE REGISTRATION ============ -->
 <section class="screen" id="scr-register">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <h2 data-fa="ثبت دزدگیر جدید" data-en="Register New Alarm">ثبت دزدگیر جدید</h2>
   <p class="small mb" data-fa="QR Code روی ماژول دزدگیر را اسکن کنید یا شماره سریال را دستی وارد کنید." data-en="Scan the QR code on the alarm module or enter the serial manually.">QR Code روی ماژول دزدگیر را اسکن کنید یا شماره سریال را دستی وارد کنید.</p>
 
@@ -238,6 +253,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 3) MASTER ADMIN VERIFY ============ -->
 <section class="screen" id="scr-verify">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <div class="center" style="font-size:54px">🔐</div>
   <h2 class="center" data-fa="تأیید مدیر اصلی" data-en="Master Admin Verification">تأیید مدیر اصلی</h2>
   <p class="small center mb" id="verifyText">کد تأیید هشت‌رقمی به شماره سیم‌کارت مدیر اصلی ارسال شد.</p>
@@ -245,7 +262,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
   <div class="code-box" id="codeBox">
     <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
   </div>
-  <p class="small center mb" id="verifyErr" style="color:#b42318"></p>
+  <p class="small center mb" id="verifyErr" style="color:#f87171"></p>
   <button class="btn" onclick="confirmCode()" data-fa="بررسی کد و ورود ✓" data-en="Verify Code & Enter ✓">بررسی کد و ورود ✓</button>
   <button class="btn secondary mt" onclick="resendCode()" data-fa="ارسال مجدد کد" data-en="Resend Code">ارسال مجدد کد</button>
   <p class="small center mt" data-fa="اولین شماره ثبت‌شده، مدیر اصلی دستگاه می‌شود و ثبت اولیه فقط یک‌بار انجام می‌شود." data-en="The first registered number becomes the Master Admin. Initial registration can only happen once.">اولین شماره ثبت‌شده، مدیر اصلی دستگاه می‌شود و ثبت اولیه فقط یک‌بار انجام می‌شود.</p>
@@ -253,6 +270,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 4) COMM METHOD ============ -->
 <section class="screen" id="scr-comm">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <h2 data-fa="روش ارتباط با دزدگیر" data-en="Connection Method">روش ارتباط با دزدگیر</h2>
   <p class="small mb" data-fa="یکی از دو روش زیر را انتخاب کنید. تنظیمات شبکه دستگاه در خود دزدگیر انجام می‌شود." data-en="Choose one of these two methods. Network settings are done on the device itself.">یکی از دو روش زیر را انتخاب کنید. تنظیمات شبکه دستگاه در خود دزدگیر انجام می‌شود.</p>
   <div class="card" id="commSmsCard" style="cursor:pointer" onclick="selectComm('sms')">
@@ -274,14 +293,14 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 <section class="screen" id="scr-lock">
   <div class="center mt">
     <button onclick="lockShake()" aria-label="VIRON" style="background:none">
-      <div class="logo-badge" style="width:84px;height:84px;font-size:42px;border-radius:24px;margin:0 auto;animation:floaty 3s ease-in-out infinite">V</div>
+      <div class="logo-badge shield-badge" style="width:84px;height:84px;border-radius:24px;margin:0 auto;animation:floaty 3s ease-in-out infinite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </button>
     <div class="logo-name mt" style="font-size:30px">VIRON</div>
     <div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="small" data-fa="برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)" data-en="Enter the 4-digit PIN to unlock (default: 0000)">برای ورود، رمز ۴ رقمی را وارد کنید (رمز اولیه: 0000)</p>
   </div>
   <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
-  <p class="center small mb" id="pinErr" style="color:#b42318;min-height:22px"></p>
+  <p class="center small mb" id="pinErr" style="color:#f87171;min-height:22px"></p>
   <div class="keypad" id="pinPad">
     <button onclick="pinKey('1')">1</button><button onclick="pinKey('2')">2</button><button onclick="pinKey('3')">3</button>
     <button onclick="pinKey('4')">4</button><button onclick="pinKey('5')">5</button><button onclick="pinKey('6')">6</button>
@@ -292,7 +311,9 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 6) ROLE SELECT ============ -->
 <section class="screen" id="scr-role">
-  <div class="center mt mb"><div class="logo-badge" style="margin:0 auto;width:72px;height:72px;font-size:36px">V</div>
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
+  <div class="center mt mb"><div class="logo-badge shield-badge" style="margin:0 auto;width:72px;height:72px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11C7.4 19.6 4 16 4 11V5l8-3z" fill="#ffffff"/><path d="M8.2 12.1l2.6 2.6 5-5.4" stroke="#0a1a33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h2 class="mt">VIRON</h2><p class="small" data-fa="نوع ورود را انتخاب کنید" data-en="Select your entry type">نوع ورود را انتخاب کنید</p></div>
   <div class="tiles" style="grid-template-columns:1fr 1fr">
     <button class="tile" onclick="enterRole('installer')"><span class="tic">🔧</span><b data-fa="نصاب" data-en="Installer">نصاب</b><span data-fa="تنظیمات کامل دستگاه" data-en="Full device settings">تنظیمات کامل دستگاه</span></button>
@@ -304,25 +325,32 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 7) USER DASHBOARD ============ -->
 <section class="screen" id="scr-user">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <div class="dash-head">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="logo-badge" style="width:44px;height:44px;font-size:22px;border-radius:12px">V</div>
-      <div style="flex:1;min-width:0"><div class="logo-name" style="font-size:18px">VIRON</div><div class="small" id="dashDeviceName" style="color:#bcd8b8">—</div></div>
+      <div style="flex:1;min-width:0"><div class="logo-name" style="font-size:18px">VIRON</div><div class="small" id="dashDeviceName" style="color:#9fc6e8">—</div></div>
       <button class="icon-btn" onclick="toggleLang()" title="Language">🌐</button>
       <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <span class="status-pill"><span class="dot"></span><span id="connStatus">SMS</span></span>
       <span class="status-pill" id="alarmStatePill">—</span>
+      <span class="status-pill" id="targetSimPill">📱 —</span>
+      <span class="status-pill" id="lastActionPill">—</span>
     </div>
     <div class="field mt" style="margin-bottom:0">
-      <label style="color:#bcd8b8" data-fa="سیم‌کارت ارسال پیامک" data-en="SMS SIM slot">سیم‌کارت ارسال پیامک</label>
+      <label style="color:#9fc6e8" data-fa="سیم‌کارت ارسال پیامک" data-en="SMS SIM slot">سیم‌کارت ارسال پیامک</label>
       <div class="seg" style="background:rgba(255,255,255,.12)">
         <button id="sim1Btn" onclick="setSimSlot(1)"><span data-fa="سیم‌کارت ۱" data-en="SIM 1">سیم‌کارت ۱</span></button>
         <button id="sim2Btn" onclick="setSimSlot(2)"><span data-fa="سیم‌کارت ۲" data-en="SIM 2">سیم‌کارت ۲</span></button>
       </div>
+      <p class="small" style="color:#9fc6e8;margin-top:8px;line-height:1.8" data-fa="نکته: در نسخه PWA انتخاب سیم واقعی گوشی ممکن نیست و پیامک با سیم پیش‌فرض گوشی ارسال می‌شود؛ انتخاب واقعی سیم ۱/۲ در نسخه APK فعال می‌شود." data-en="Note: In the PWA the phone's real SIM slot cannot be selected; SMS uses the default SIM. Real SIM 1/2 selection works in the APK.">نکته: در نسخه PWA انتخاب سیم واقعی گوشی ممکن نیست و پیامک با سیم پیش‌فرض گوشی ارسال می‌شود؛ انتخاب واقعی سیم ۱/۲ در نسخه APK فعال می‌شود.</p>
     </div>
   </div>
+
+  <div class="zone-alert" id="zoneAlert"></div>
 
   <h3 class="mb" data-fa="کنترل اصلی دستگاه" data-en="Main Device Control">کنترل اصلی دستگاه</h3>
   <div class="card" id="smsDirectCard" style="padding:12px 14px">
@@ -337,27 +365,30 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <button class="btn smallbtn mt" id="smsDirectTestBtn" onclick="testSmsDirect()">✉️ <span data-fa="تست ارسال مستقیم پیامک" data-en="Test Direct SMS">تست ارسال مستقیم پیامک</span></button>
   </div>
   <div class="tiles">
-    <button class="tile" id="tileLock" onclick="sendCmd('LOCK','🔒 LOCK')"><span class="tic">🔒</span><b>LOCK</b><span data-fa="قفل / فعال" data-en="Arm">قفل / فعال</span></button>
-    <button class="tile" id="tileUnlock" onclick="sendCmd('UNLOCK','🔓 UNLOCK')"><span class="tic">🔓</span><b>UNLOCK</b><span data-fa="باز / غیرفعال" data-en="Disarm">باز / غیرفعال</span></button>
-    <button class="tile" id="tileSilent" onclick="sendCmd('SILENT','🔕 SILENT')"><span class="tic">🔕</span><b>SILENT</b><span data-fa="سایلنت" data-en="Silent">سایلنت</span></button>
-    <button class="tile" id="tilePager" onclick="sendCmd('PAGER','📣 PAGER')"><span class="tic">📣</span><b>PAGER</b><span data-fa="پیجر" data-en="Pager">پیجر</span></button>
+    <button class="tile" id="tileLock" onclick="mainCmd('LOCK')"><span class="tic">🔒</span><b>LOCK</b><span data-fa="قفل / فعال" data-en="Arm">قفل / فعال</span></button>
+    <button class="tile" id="tileUnlock" onclick="mainCmd('UNLOCK')"><span class="tic">🔓</span><b>UNLOCK</b><span data-fa="باز / غیرفعال" data-en="Disarm">باز / غیرفعال</span></button>
+    <button class="tile" id="tileSilent" onclick="mainCmd('SILENT')"><span class="tic">🔕</span><b>SILENT</b><span data-fa="سایلنت" data-en="Silent">سایلنت</span></button>
+    <button class="tile" id="tilePager" onclick="mainCmd('PAGER')"><span class="tic">📣</span><b>PAGER</b><span data-fa="پیجر" data-en="Pager">پیجر</span></button>
   </div>
 
   <div class="card">
     <h3 data-fa="مود دستگاه" data-en="Device Mode">مود دستگاه</h3>
-    <div class="seg mt mb">
-      <button id="mode1Btn" onclick="setZoneMode(1)" data-fa="مود ۱ — زون‌های ۱ تا ۵" data-en="Mode 1 — Zones 1-5">مود ۱ — زون‌های ۱ تا ۵</button>
-      <button id="mode2Btn" onclick="setZoneMode(2)" data-fa="مود ۲ — گروهی" data-en="Mode 2 — Grouped">مود ۲ — گروهی</button>
+    <div class="field mt">
+      <label data-fa="انتخاب مود دستگاه" data-en="Select device mode">انتخاب مود دستگاه</label>
+      <select id="deviceModeSelect" onchange="setZoneMode(+this.value||S.zoneMode)">
+        <option value="1">MODE1</option>
+        <option value="2">MODE2</option>
+      </select>
     </div>
-    <div id="zoneList"></div>
-    <p class="small" data-fa="برای دیدن وضعیت، روی هر زون بزنید (در نسخه متصل: وضعیت واقعی از دستگاه)." data-en="Tap a zone to see its status (live status when connected to device).">برای دیدن وضعیت، روی هر زون بزنید (در نسخه متصل: وضعیت واقعی از دستگاه).</p>
+    <button class="btn smallbtn" onclick="sendSelectedMode()" data-fa="ارسال مود انتخاب‌شده با پیامک ✉️" data-en="Send selected mode by SMS ✉️">ارسال مود انتخاب‌شده با پیامک ✉️</button>
+    <p class="small mt" id="modeHint"></p>
   </div>
 
   <details class="acc" id="park1Acc">
     <summary>🚗 <span data-fa="ریموت پارکینگ شماره ۱" data-en="Parking Remote 1">ریموت پارکینگ شماره ۱</span> <span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="remote" id="remote1">
-        <div class="lcd" id="lcd1">VIRON • PRK1 READY</div>
+        <div class="remote-led" id="led1"></div><div class="lcd" id="lcd1">VIRON • PRK1 READY</div>
         <div class="remote-keys">
           <span></span><button class="rkey" onclick="parkPress(1,'A',this)">A</button><span></span>
           <button class="rkey" onclick="parkPress(1,'B',this)">B</button><span></span><button class="rkey" onclick="parkPress(1,'C',this)">C</button>
@@ -366,7 +397,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
         </div>
         <div class="rlabel">VIRON • PARK 1</div>
       </div>
-      <p class="small center" data-fa="با فشردن هر کلید، LCD قرمز ۳ ثانیه روشن می‌شود و فرمان ارسال می‌گردد." data-en="Pressing a key lights the red LCD for 3 seconds and sends the command.">با فشردن هر کلید، LCD قرمز ۳ ثانیه روشن می‌شود و فرمان ارسال می‌گردد.</p>
+      <p class="small center" data-fa="با فشردن هر کلید، LED سبز روشن می‌شود و روی نمایشگر سبز فسفری نوشته می‌شود چه فرمانی ارسال شد." data-en="Pressing a key lights the green LED and shows the sent command in phosphor green.">با فشردن هر کلید، LED سبز روشن می‌شود و روی نمایشگر سبز فسفری نوشته می‌شود چه فرمانی ارسال شد.</p>
     </div>
   </details>
 
@@ -374,7 +405,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
     <summary>🚙 <span data-fa="ریموت پارکینگ شماره ۲" data-en="Parking Remote 2">ریموت پارکینگ شماره ۲</span> <span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="remote r2" id="remote2">
-        <div class="lcd" id="lcd2">VIRON • PRK2 READY</div>
+        <div class="remote-led" id="led2"></div><div class="lcd" id="lcd2">VIRON • PRK2 READY</div>
         <div class="remote-keys">
           <span></span><button class="rkey" onclick="parkPress(2,'A',this)">A</button><span></span>
           <button class="rkey" onclick="parkPress(2,'B',this)">B</button><span></span><button class="rkey" onclick="parkPress(2,'C',this)">C</button>
@@ -389,7 +420,7 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
   <details class="acc" id="relayAcc" open>
     <summary>⚡ <span data-fa="کنترل سه رله دستگاه" data-en="Relay Control (x3)">کنترل سه رله دستگاه</span> <span class="chev">▾</span></summary>
-    <div class="acc-body" id="relayList"></div>
+    <div class="acc-body"><div id="relayList"></div><button class="btn smallbtn mt" onclick="sendAllTimers()" data-fa="ارسال همه تایمرها در یک پیامک ✉️" data-en="Send all timers in one SMS ✉️">ارسال همه تایمرها در یک پیامک ✉️</button><p class="small mt" data-fa="اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند." data-en="If several relays have timers, this sends them all in a single SMS.">اگر تایمر چند رله برنامه‌ریزی شده، با این کلید همه در یک پیامک ارسال می‌شوند.</p></div>
   </details>
 
   <div class="card">
@@ -401,6 +432,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 8) INSTALLER ============ -->
 <section class="screen" id="scr-installer">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <div class="dash-head">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="logo-badge" style="width:44px;height:44px;font-size:22px;border-radius:12px">V</div>
@@ -446,8 +479,9 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <!-- ============ 9) SETTINGS ============ -->
 <section class="screen" id="scr-settings">
+  <div class="back-bar"><button class="back-btn" onclick="goBack()">← <span data-fa="بازگشت" data-en="Back">بازگشت</span></button></div>
+
   <div style="display:flex;align-items:center;gap:10px" class="mb">
-    <button class="icon-btn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" onclick="backFromSettings()">←</button>
     <h2 data-fa="تنظیمات" data-en="Settings">تنظیمات</h2>
     <button class="mini-btn" style="margin-inline-start:auto" onclick="toggleLang()">EN | فارسی</button>
   </div>
@@ -470,69 +504,83 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button class="btn smallbtn" onclick="savePhoneSettings()" data-fa="ذخیره ✓" data-en="Save ✓">ذخیره ✓</button>
-        <button class="btn secondary smallbtn" onclick="addNewDevice()" data-fa="افزودن دزدگیر جدید (تا ۱۰)" data-en="Add Alarm (max 10)">افزودن دزدگیر جدید (تا ۱۰)</button>
+        <button class="btn secondary smallbtn" onclick="addNewDevice()" data-fa="افزودن دزدگیر جدید + (تا ۱۰)" data-en="Add Alarm + (max 10)">افزودن دزدگیر جدید + (تا ۱۰)</button>
         <button class="btn danger smallbtn" onclick="deleteDevice()" data-fa="حذف این دزدگیر" data-en="Delete Alarm">حذف این دزدگیر</button>
+      </div>
+      <div id="addDeviceBox" class="hidden" style="margin-top:16px;border:1.5px dashed var(--green);border-radius:14px;padding:14px;background:#0b2038">
+        <h3 class="mb" data-fa="افزودن دزدگیر جدید" data-en="Add New Alarm">افزودن دزدگیر جدید</h3>
+        <div class="field"><label data-fa="عنوان دزدگیر" data-en="Alarm title">عنوان دزدگیر</label><input id="ndName" placeholder="دزدگیر ویلا"></div>
+        <div class="field"><label data-fa="شماره تلفن دزدگیر" data-en="Alarm phone number">شماره تلفن دزدگیر</label><input id="ndPhone" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+        <div class="field"><label data-fa="نوع سیم‌کارت دزدگیر" data-en="Alarm SIM type/operator">نوع سیم‌کارت دزدگیر</label><select id="ndOperator"><option>ایرانسل</option><option>همراه اول</option><option>رایتل</option></select></div>
+        <div class="field"><label data-fa="رمز ارسال پیامک" data-en="SMS password">رمز ارسال پیامک</label><input id="ndPass" dir="ltr" value="00000000"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn smallbtn" onclick="saveInlineDevice()" data-fa="ذخیره دزدگیر ✓" data-en="Save Alarm ✓">ذخیره دزدگیر ✓</button>
+          <button class="btn secondary smallbtn" onclick="go('scr-register')" data-fa="ثبت با اسکن QR" data-en="Register by QR scan">ثبت با اسکن QR</button>
+          <button class="btn danger smallbtn" onclick="cancelInlineDevice()" data-fa="حذف / انصراف" data-en="Delete / Cancel">حذف / انصراف</button>
+        </div>
       </div>
     </div></details>
 
   <details class="acc"><summary>🏷️ <span data-fa="بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)" data-en="2. Zone Names (1-12)">بخش ۲: نام‌گذاری زون‌ها (۱ تا ۱۲)</span><span class="chev">▾</span></summary>
     <div class="acc-body"><div id="zoneNameFields"></div>
-      <button class="btn smallbtn mt" onclick="saveZoneNames()" data-fa="ذخیره نام زون‌ها ✓" data-en="Save Zone Names ✓">ذخیره نام زون‌ها ✓</button></div></details>
+      <button class="btn smallbtn mt" onclick="saveZoneNames()" data-fa="ذخیره نام زون‌ها ✓" data-en="Save Zone Names ✓">ذخیره نام زون‌ها ✓</button>
+      <h3 class="mt mb" data-fa="نمایش زون تحریک‌شده با نام شما" data-en="Show triggered zone with your name">نمایش زون تحریک‌شده با نام شما</h3>
+      <p class="small mb" data-fa="متن پیامک رویداد دستگاه را اینجا بچسبانید؛ شماره زون با نامی که بالا گذاشته‌اید (مثل «چشمی داخل هال») جایگزین می‌شود." data-en="Paste the device event SMS here; the zone number is replaced with the name you set above (e.g. 'Hall PIR').">متن پیامک رویداد دستگاه را اینجا بچسبانید؛ شماره زون با نامی که بالا گذاشته‌اید (مثل «چشمی داخل هال») جایگزین می‌شود.</p>
+      <div class="field"><label data-fa="متن پیامک دریافتی دستگاه" data-en="Received device SMS text">متن پیامک دریافتی دستگاه</label><input id="smsParseInput" dir="ltr" placeholder="ZONE 1 TRIGGERED"></div>
+      <button class="btn secondary smallbtn" onclick="parseEventSms()" data-fa="تبدیل و نمایش پیام ➜" data-en="Convert & Show ➜">تبدیل و نمایش پیام ➜</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <select id="simZoneNum" style="padding:10px;border:1.5px solid var(--line);border-radius:10px"></select>
+        <button class="mini-btn red" onclick="simulateZoneTrigger(+document.getElementById('simZoneNum').value)">🚨 <span data-fa="شبیه‌سازی تحریک زون" data-en="Simulate zone trigger">شبیه‌سازی تحریک زون</span></button>
+      </div>
+      </div></details>
 
   <details class="acc"><summary>📞 <span data-fa="بخش ۳: تنظیمات تماس و پیامک" data-en="3. Call & SMS Settings">بخش ۳: تنظیمات تماس و پیامک</span><span class="chev">▾</span></summary>
     <div class="acc-body">
-      <div class="set-row"><span class="grow" data-fa="ارسال مستقیم فرمان‌ها با برنامه پیامک گوشی (حالت SMS)" data-en="Direct-send commands via phone SMS app (SMS mode)">ارسال مستقیم فرمان‌ها با برنامه پیامک گوشی (حالت SMS)</span><button class="switch on" id="setSmsDirectSwitch" onclick="toggleSmsDirect()"></button></div>
+      <div class="set-row"><span class="grow" data-fa="ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است" data-en="Direct SMS commands — in PWA this opens the phone SMS app; silent direct sending is only possible in the Android APK">ارسال مستقیم فرمان‌ها با پیامک — در PWA با برنامه پیامک گوشی باز می‌شود؛ ارسال مستقیم بدون بازکردن برنامه فقط در APK اندروید ممکن است</span><button class="switch on" id="setSmsDirectSwitch" onclick="toggleSmsDirect()"></button></div>
       <div class="set-row"><span class="grow" data-fa="اطلاع‌رسانی با پیامک هنگام رویداد" data-en="SMS notification on event">اطلاع‌رسانی با پیامک هنگام رویداد</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تماس صوتی هنگام رویداد" data-en="Voice call on event">تماس صوتی هنگام رویداد</span><button class="switch" onclick="this.classList.toggle('on')"></button></div>
       <div class="set-row"><span class="grow" data-fa="تکرار هشدار تا تأیید کاربر" data-en="Repeat alert until acknowledged">تکرار هشدار تا تأیید کاربر</span><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
       <button class="btn smallbtn mt" onclick="toast(t('تنظیمات تماس و پیامک ذخیره شد ✓','Call/SMS settings saved ✓'))" data-fa="ذخیره ✓" data-en="Save ✓">ذخیره ✓</button>
     </div></details>
 
-  <details class="acc"><summary>⏱️ <span data-fa="بخش ۴: تنظیمات و تایمرها" data-en="4. Timers">بخش ۴: تنظیمات و تایمرها</span><span class="chev">▾</span></summary>
-    <div class="acc-body">
-      <div id="timerList"><p class="small">—</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <input id="timerName" placeholder="Timer name" style="flex:1;min-width:120px;padding:10px;border:1.5px solid var(--line);border-radius:10px">
-        <input id="timerVal" placeholder="00:10:00" dir="ltr" style="width:110px;padding:10px;border:1.5px solid var(--line);border-radius:10px;text-align:center">
-        <button class="mini-btn" onclick="addTimer()" data-fa="افزودن تایمر +" data-en="Add Timer +">افزودن تایمر +</button>
-      </div>
-    </div></details>
 
-  <details class="acc"><summary>👥 <span data-fa="بخش ۵: تنظیمات کاربران" data-en="5. Users & Access Levels">بخش ۵: تنظیمات کاربران</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>👥 <span data-fa="بخش ۴: تنظیمات کاربران" data-en="4. Users & Access Levels">بخش ۴: تنظیمات کاربران</span><span class="chev">▾</span></summary>
     <div class="acc-body">
-      <div id="userList"></div>
+      <p class="small mb" data-fa="اولین شماره ذخیره‌شده در گوشی «مدیر اصلی (Master Admin)» است و بقیه «ادمین» هستند؛ حداکثر ۱۰ ادمین." data-en="The first number stored in the phone is the Master Admin; the rest are Admins (max 10).">اولین شماره ذخیره‌شده در گوشی «مدیر اصلی (Master Admin)» است و بقیه «ادمین» هستند؛ حداکثر ۱۰ ادمین.</p><div id="userList"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <input id="newUserName" style="flex:1;min-width:110px;padding:10px;border:1.5px solid var(--line);border-radius:10px" placeholder="">
         <input id="newUserPhone" dir="ltr" inputmode="tel" placeholder="09xxxxxxxxx" style="width:140px;padding:10px;border:1.5px solid var(--line);border-radius:10px">
-        <select id="newUserLevel" style="padding:10px;border:1.5px solid var(--line);border-radius:10px"><option value="admin">Admin</option><option value="user">User</option><option value="view">View</option></select>
-        <button class="mini-btn" onclick="addUser()" data-fa="افزودن کاربر +" data-en="Add User +">افزودن کاربر +</button>
+        <span class="chip">ADMIN</span>
+        <button class="mini-btn" onclick="addUser()" data-fa="افزودن ادمین + (حداکثر ۱۰)" data-en="Add Admin + (max 10)">افزودن کاربر +</button>
       </div>
     </div></details>
 
-  <details class="acc"><summary>🔧 <span data-fa="بخش ۶: تنظیمات نصب" data-en="6. Installation Settings">بخش ۶: تنظیمات نصب</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>🔧 <span data-fa="بخش ۵: تنظیمات نصب" data-en="5. Installation Settings">بخش ۵: تنظیمات نصب</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="field"><label data-fa="مدل دستگاه" data-en="Device model">مدل دستگاه</label><input id="setModel" dir="ltr" placeholder="STM32F103RCT6 / SIM800C"></div>
       <div class="field"><label data-fa="نام نصاب" data-en="Installer name">نام نصاب</label><input id="setInstallerName"></div>
       <div class="field"><label data-fa="شماره تلفن نصاب" data-en="Installer phone">شماره تلفن نصاب</label><input id="setInstallerPhone" dir="ltr" inputmode="tel"></div>
-      <div class="field"><label data-fa="اطلاعات نصب (آدرس / یادداشت)" data-en="Installation info (address / note)">اطلاعات نصب (آدرس / یادداشت)</label><input id="setInstallInfo"></div>
+      <div class="field"><label data-fa="آدرس نصب" data-en="Installation address">آدرس نصب</label><input id="setInstallAddress"></div>
+      <div class="field"><label data-fa="یادداشت نصب" data-en="Installation note">یادداشت نصب</label><input id="setInstallNote"></div>
+      <p class="small mb" data-fa="با ذخیره، این اطلاعات با پیامک به شماره ۰۹۱۲۰۳۱۰۰۲۰ ارسال می‌شود." data-en="On save, this info is sent by SMS to 09120310020.">با ذخیره، این اطلاعات با پیامک به شماره ۰۹۱۲۰۳۱۰۰۲۰ ارسال می‌شود.</p>
       <button class="btn smallbtn" onclick="saveInstallerInfo()" data-fa="ذخیره اطلاعات نصب ✓" data-en="Save Installation Info ✓">ذخیره اطلاعات نصب ✓</button>
     </div></details>
 
-  <details class="acc"><summary>🎛️ <span data-fa="بخش ۷: تنظیمات ریموت‌ها" data-en="7. Remotes Settings">بخش ۷: تنظیمات ریموت‌ها</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>🎛️ <span data-fa="بخش ۶: تنظیمات ریموت‌ها" data-en="6. Remotes Settings">بخش ۶: تنظیمات ریموت‌ها</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="set-row"><span class="grow">🚗 <span data-fa="ریموت پارکینگ ۱ (PRK1)" data-en="Parking Remote 1 (PRK1)">ریموت پارکینگ ۱ (PRK1)</span></span><button class="mini-btn" onclick="closeSettingsOpen('park1Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button></div>
       <div class="set-row"><span class="grow">🚙 <span data-fa="ریموت پارکینگ ۲ (PRK2)" data-en="Parking Remote 2 (PRK2)">ریموت پارکینگ ۲ (PRK2)</span></span><button class="mini-btn" onclick="closeSettingsOpen('park2Acc')" data-fa="باز کردن" data-en="Open">باز کردن</button></div>
       <p class="small mt" data-fa="کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند." data-en="Keys A–E of each remote are assigned independently on the device.">کلیدهای A تا E هر ریموت به‌صورت مستقل به دستگاه اختصاص دارند.</p>
     </div></details>
 
-  <details class="acc"><summary>📡 <span data-fa="بخش ۸: اکسسوری‌های بی‌سیم (۱۶ کانال)" data-en="8. Wireless Accessories (16ch)">بخش ۸: اکسسوری‌های بی‌سیم (۱۶ کانال)</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>📡 <span data-fa="بخش ۷: اکسسوری‌های بی‌سیم (۱۶ کانال)" data-en="7. Wireless Accessories (16ch)">بخش ۷: اکسسوری‌های بی‌سیم (۱۶ کانال)</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div id="accList"></div>
       <button class="btn secondary smallbtn mt" onclick="addAccessory()" data-fa="افزودن اکسسوری جدید +" data-en="Add Accessory +">افزودن اکسسوری جدید +</button>
       <div id="accChannels"></div>
     </div></details>
 
-  <details class="acc"><summary>⬆️ <span data-fa="بخش ۹: به‌روزرسانی فریمور" data-en="9. Firmware Update">بخش ۹: به‌روزرسانی فریمور</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>⬆️ <span data-fa="بخش ۸: به‌روزرسانی فریمور" data-en="8. Firmware Update">بخش ۸: به‌روزرسانی فریمور</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <p class="small mb" data-fa="با انتخاب Update، فرمان ورود به حالت آپدیت ارسال می‌شود و دزدگیر نسخه جدید را از طریق اینترنت و سرور دریافت می‌کند." data-en="Pressing Update sends the update-mode command; the alarm then downloads the new firmware via Internet from the server.">با انتخاب Update، فرمان ورود به حالت آپدیت ارسال می‌شود و دزدگیر نسخه جدید را از طریق اینترنت و سرور دریافت می‌کند.</p>
       <button class="btn" onclick="firmwareUpdate()" data-fa="شروع به‌روزرسانی فریمور ⬆️" data-en="Start Firmware Update ⬆️">شروع به‌روزرسانی فریمور ⬆️</button>
@@ -540,12 +588,22 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
       <p class="small mt" id="fwStatus"></p>
     </div></details>
 
-  <details class="acc"><summary>🔑 <span data-fa="بخش ۱۰: تغییر رمز عبور اپلیکیشن" data-en="10. Change App PIN">بخش ۱۰: تغییر رمز عبور اپلیکیشن</span><span class="chev">▾</span></summary>
+  <details class="acc"><summary>🔑 <span data-fa="بخش ۹: تغییر رمز عبور اپلیکیشن" data-en="9. Change App PIN">بخش ۹: تغییر رمز عبور اپلیکیشن</span><span class="chev">▾</span></summary>
     <div class="acc-body">
       <div class="field"><label data-fa="رمز فعلی (۴ رقم)" data-en="Current PIN (4 digits)">رمز فعلی (۴ رقم)</label><input id="pinCurrent" dir="ltr" inputmode="numeric" maxlength="4" placeholder="0000"></div>
       <div class="field"><label data-fa="رمز جدید (۴ رقم)" data-en="New PIN (4 digits)">رمز جدید (۴ رقم)</label><input id="pinNew" dir="ltr" inputmode="numeric" maxlength="4"></div>
       <div class="field"><label data-fa="تکرار رمز جدید" data-en="Repeat new PIN">تکرار رمز جدید</label><input id="pinRepeat" dir="ltr" inputmode="numeric" maxlength="4"></div>
       <button class="btn smallbtn" onclick="changePin()" data-fa="تغییر رمز ✓" data-en="Change PIN ✓">تغییر رمز ✓</button>
+    </div></details>
+
+  <details class="acc"><summary>🔤 <span data-fa="بخش ۱۰: اندازه فونت رابط کاربری" data-en="10. UI Font Size">بخش ۱۰: اندازه فونت رابط کاربری</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p class="small mb" data-fa="فونت فقط در سه اندازه محدود تغییر می‌کند تا صفحه به‌هم نریزد." data-en="Font size changes in three limited steps so the layout never breaks.">فونت فقط در سه اندازه محدود تغییر می‌کند تا صفحه به‌هم نریزد.</p>
+      <div class="seg">
+        <button id="fontS" onclick="setFontSize('s')">A− <span data-fa="کوچیک" data-en="Small">کوچیک</span></button>
+        <button id="fontM" onclick="setFontSize('m')">A <span data-fa="متوسط" data-en="Medium">متوسط</span></button>
+        <button id="fontL" onclick="setFontSize('l')">A+ <span data-fa="بزرگ" data-en="Large">بزرگ</span></button>
+      </div>
     </div></details>
 
   <div class="card center">
@@ -578,7 +636,7 @@ const DEF=()=>({lang:'fa',pin:'0000',perms:{},comm:'sms',host:'',simSlot:1,
   devices:[],active:-1,pendingReg:null,verifyCode:'',
   authorized:[{number:'',type:'both'}],users:[],timers:[],accessories:[],
   zoneNames:Array.from({length:12},(_,i)=>''),relayStates:{},log:[],smsDirect:true,
-  installer:{model:'STM32F103RCT6',name:'',phone:'',info:''},zoneMode:1,role:'user',alarmArmed:false,bt:{smsSent:false,connected:false,tries:0}});
+  installer:{model:'STM32F103RCT6',name:'',phone:'',info:'',address:'',note:''},zoneMode:1,role:'user',alarmArmed:false,lastAction:'',lastTarget:'',fontSize:'m',bt:{smsSent:false,connected:false,tries:0}});
 function save(){try{localStorage.setItem('viron_v1',JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem('viron_v1');S=r?Object.assign(DEF(),JSON.parse(r)):DEF()}catch(e){S=DEF()}}
 const dev=()=>S.devices[S.active]||null;
@@ -597,6 +655,12 @@ function toggleLang(){S.lang=S.lang==='fa'?'en':'fa';save();applyLang();toast(t(
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);
   $('bottomNav').classList.toggle('show',id==='scr-user'||id==='scr-installer');}
 function lockShake(){toast(t('برای ورود رمز ۴ رقمی را وارد کنید','Enter the 4-digit PIN'))}
+const BACK_MAP={'scr-register':'scr-splash','scr-verify':'scr-register','scr-comm':'scr-verify','scr-role':'scr-lock','scr-user':'scr-role','scr-installer':'scr-role','scr-settings':null};
+function goBack(){
+  const cur=document.querySelector('.screen.active');if(!cur)return;
+  if(cur.id==='scr-settings'){backFromSettings();return}
+  const dest=BACK_MAP[cur.id];if(dest)go(dest);
+}
 
 /* ---------- permissions ---------- */
 function togglePerm(el){el.classList.toggle('on');const k=el.dataset.perm;S.perms[k]=el.classList.contains('on');
@@ -728,7 +792,7 @@ function sendCmd(action,label,opts){
   const body=buildBody(action);
   const wantDirect=S.comm==='sms'&&S.smsDirect!==false&&(!opts||opts.direct!==false);
   const entry={time:new Date().toLocaleTimeString('fa-IR'),body,label:label||action,via:S.comm,status:localStatusFor(wantDirect),target:dev().alarmSim};
-  S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
+  S.lastAction=label||action;S.lastTarget=dev().alarmSim;S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
   if(action==='LOCK'){S.alarmArmed=true}if(action==='UNLOCK'){S.alarmArmed=false}save();renderAlarmState();
   let done;
   if(S.comm==='internet'&&S.host){
@@ -768,14 +832,39 @@ function renderAlarmState(){
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 /* ---------- dashboard / zones ---------- */
-function setSimSlot(n){S.simSlot=n;save();renderSimSeg();toast(t('سیم‌کارت '+n+' برای ارسال انتخاب شد','SIM '+n+' selected for sending'))}
+function setSimSlot(n){S.simSlot=n;save();renderSimSeg();toast(t('سیم‌کارت '+n+' انتخاب شد — در PWA پیامک با سیم پیش‌فرض گوشی می‌رود؛ انتخاب واقعی در APK','SIM '+n+' selected — in PWA SMS uses the default phone SIM; real slot selection is in the APK'))}
 function renderSimSeg(){$('sim1Btn')&&$('sim1Btn').classList.toggle('on',S.simSlot===1);$('sim2Btn')&&$('sim2Btn').classList.toggle('on',S.simSlot===2)}
-function setZoneMode(m){S.zoneMode=m;save();renderDashboard()}
+function setZoneMode(m){S.zoneMode=m;save();const sel=$('deviceModeSelect');if(sel)sel.value=String(m);renderModeHint();renderDashboard()}
+function modeExplain(action){
+  if(S.zoneMode===2){
+    if(action==='LOCK')return t('مود۲: زون‌های ۱ و ۲ روشن/خاموش (Toggle)','Mode2: zones 1-2 toggle');
+    if(action==='SILENT')return t('مود۲: زون‌های ۳ و ۴ روشن/خاموش (Toggle)','Mode2: zones 3-4 toggle');
+    if(action==='PAGER')return t('مود۲: زون‌های ۵ و ۶ روشن/خاموش (Toggle)','Mode2: zones 5-6 toggle');
+    if(action==='UNLOCK')return t('همه زون‌ها خاموش','All zones OFF');
+  }else{
+    if(action==='LOCK')return t('مود۱: زون‌های ۱ تا ۶ روشن/خاموش','Mode1: zones 1-6 on/off');
+    if(action==='SILENT')return t('مود۱ نیم‌پارت: فقط زون‌های ۱،۲،۳','Mode1 half-partition: zones 1,2,3 only');
+    if(action==='PAGER')return t('مود۱: فقط زون‌های ۴،۵،۶','Mode1: zones 4,5,6 only');
+    if(action==='UNLOCK')return t('همه زون‌ها خاموش','All zones OFF');
+  }
+  return '';
+}
+function mainCmd(action){
+  const labels={LOCK:'🔒 LOCK',UNLOCK:'🔓 UNLOCK',SILENT:'🔕 SILENT',PAGER:'📣 PAGER'};
+  sendCmd(action,labels[action]||action);
+  const ex=modeExplain(action);if(ex)setTimeout(()=>toast(ex),500);
+}
+function renderModeHint(){const h=$('modeHint');if(!h)return;h.textContent=S.zoneMode===2?t('MODE2 — قفل: زون ۱-۲ • سایلنت: زون ۳-۴ • پیجر: زون ۵-۶ • آنلاک: همه خاموش','MODE2 — Lock: zones 1-2 • Silent: 3-4 • Pager: 5-6 • Unlock: all off'):t('MODE1 — قفل: زون ۱ تا ۶ • سایلنت (نیم‌پارت): ۱-۲-۳ • پیجر: ۴-۵-۶ • آنلاک: همه خاموش','MODE1 — Lock: zones 1-6 • Silent (half): 1-2-3 • Pager: 4-5-6 • Unlock: all off')}
+function sendSelectedMode(){
+  const v=($('deviceModeSelect')&&$('deviceModeSelect').value)||String(S.zoneMode||1);
+  S.zoneMode=+v;save();renderModeHint();
+  sendCmd('MODE'+v,'🎛️ MODE'+v);
+}
 const zoneState={};
 function zoneLabel(n){return S.zoneNames[n-1]||(t('زون ','Zone ')+n)}
 function renderZones(){
   const el=$('zoneList');if(!el)return;
-  $('mode1Btn').classList.toggle('on',S.zoneMode===1);$('mode2Btn').classList.toggle('on',S.zoneMode===2);
+  const b1=$('mode1Btn'),b2=$('mode2Btn');if(b1)b1.classList.toggle('on',S.zoneMode===1);if(b2)b2.classList.toggle('on',S.zoneMode===2);
   let html='';
   if(S.zoneMode===1){
     for(let n=1;n<=5;n++)html+='<button class="zone-chip'+(zoneState[n]?' open':'')+'" onclick="tapZone('+n+')"><span class="zdot"></span>'+escapeHtml(zoneLabel(n))+' <span class="small">'+(zoneState[n]?t('باز','OPEN'):t('بسته','CLOSED'))+'</span></button>';
@@ -790,6 +879,9 @@ function renderZones(){
 function tapZone(n){zoneState[n]=!zoneState[n];renderZones();toast(zoneLabel(n)+' — '+(zoneState[n]?t('باز شد','OPENED'):t('بسته شد','CLOSED')))}
 function renderDashboard(){
   if(!dev())return;
+  const tp=$('targetSimPill');if(tp)tp.textContent='📱 '+(S.comm==='sms'?t('ارسال پیامک به: ','SMS to: '):'')+(dev().alarmSim||'—')+' • '+t('سیم‌کارت ','SIM ')+S.simSlot;
+  const lp=$('lastActionPill');if(lp)lp.textContent=S.lastAction?t('آخرین فرمان: ','Last command: ')+S.lastAction:t('هنوز فرمانی ارسال نشده','No command sent yet');
+  const ms=$('deviceModeSelect');if(ms)ms.value=String(S.zoneMode||1);renderModeHint();
   $('dashDeviceName').textContent=dev().name+' • '+dev().id;
   $('roleDeviceInfo').textContent=dev().name+' — '+dev().alarmSim+' — '+(S.comm==='sms'?'SMS':'🌐 '+S.host);
   refreshConnStatus();renderSimSeg();renderZones();renderRelays();renderLog();renderAlarmState();renderSmsDirectUI();
@@ -797,9 +889,10 @@ function renderDashboard(){
 
 /* ---------- parking ---------- */
 function parkPress(n,key,btn){
-  const lcd=$('lcd'+n);lcd.textContent='PRK'+n+key+' SENT ✓';lcd.classList.add('lit');
+  const lcd=$('lcd'+n);const led=$('led'+n);
+  lcd.textContent='✓ SENT: PRK'+n+key;lcd.classList.add('lit');if(led)led.classList.add('lit');
   if(btn)btn.style.transform='scale(.9)';
-  setTimeout(()=>{lcd.classList.remove('lit');lcd.textContent='VIRON • PRK'+n+' READY';if(btn)btn.style.transform=''},3000);
+  setTimeout(()=>{lcd.classList.remove('lit');if(led)led.classList.remove('lit');lcd.textContent='VIRON • PRK'+n+' READY';if(btn)btn.style.transform=''},3000);
   sendCmd('PRK'+n+key,'🚗 PRK'+n+key);
   if('navigator' in window&&navigator.vibrate)navigator.vibrate(40);
 }
@@ -812,21 +905,37 @@ function renderRelays(){
     const st=relayState(i);const on=st.mode==='on'||st.mode==='latch'||st.mode==='timer';
     html+='<div class="relay'+(on?' on':'')+'" id="relayCard'+i+'"><div class="relay-head"><b>Relay '+i+'</b><span class="badge-on">'+st.mode.toUpperCase()+'</span>'+(st.mode==='timer'?'<span class="countdown" id="cd'+i+'"></span>':'')+'<span style="margin-inline-start:auto;font-size:18px">'+(on?'🟢':'⚪')+'</span></div>'
       +'<div class="seg" id="relaySeg'+i+'">'
-      +'<button class="'+(st.mode==='on'?'on':'')+'" onclick="relayCmd('+i+',\'on\')">ON</button>'
-      +'<button class="'+(st.mode==='off'?'on':'')+'" onclick="relayCmd('+i+',\'off\')">OFF</button>'
-      +'<button class="'+(st.mode==='latch'?'on':'')+'" onclick="relayCmd('+i+',\'latch\')">LATCH</button>'
+      +'<button class="'+(st.mode==='on'?'on':'')+'" onclick="relayMode('+i+',\'on\')">ON</button>'
+      +'<button class="'+(st.mode==='off'?'on':'')+'" onclick="relayMode('+i+',\'off\')">OFF</button>'
+      +'<button class="'+(st.mode==='latch'?'on':'')+'" onclick="relayMode('+i+',\'latch\')">LATCH</button>'
       +'<button class="'+(st.mode==='timer'?'on':'')+'" onclick="relayMode('+i+',\'timer\')">TIMER</button></div>'
       +'<div class="timer-fields'+(st.mode==='timer'?' show':'')+'" id="tf'+i+'">'
-      +'<input id="th'+i+'" inputmode="numeric" placeholder="HH" value="00"><input id="tm'+i+'" inputmode="numeric" placeholder="MM" value="00"><input id="ts'+i+'" inputmode="numeric" placeholder="SS" value="10"></div>'
-      +(st.mode==='timer'?'<div style="margin-top:10px;display:flex;gap:8px"><button class="mini-btn" onclick="relaySendTimer('+i+')">'+t('ارسال تایمر ⏱️','Send Timer ⏱️')+'</button><button class="mini-btn red" onclick="relayCmd('+i+',\'off\')">'+t('صفر کردن تایمر','Clear Timer')+'</button></div>':'')
+      +'<input id="th'+i+'" inputmode="numeric" placeholder="HH" value="'+(((st.timer||{}).h)||'00')+'"><input id="tm'+i+'" inputmode="numeric" placeholder="MM" value="'+(((st.timer||{}).m)||'00')+'"><input id="ts'+i+'" inputmode="numeric" placeholder="SS" value="'+(((st.timer||{}).s)||'10')+'"></div>'
+      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini-btn" onclick="relaySend('+i+')">✉️ '+t('ارسال این رله','Send this relay')+'</button>'
+      +(st.mode==='timer'?'<button class="mini-btn" onclick="relaySendTimer('+i+')">'+t('ارسال تایمر ⏱️','Send Timer ⏱️')+'</button><button class="mini-btn red" onclick="relayMode('+i+',\'off\')">'+t('صفر کردن تایمر','Clear Timer')+'</button>':'')
+      +'</div>'+(st.expired?'<p class="small mt" style="color:#fbbf24">'+t('⏱️ تایمر قبلی تمام شد — مقادیر حفظ شده؛ TIMER را بزنید و دوباره ارسال کنید.','⏱️ Previous timer ended — values kept; tap TIMER and send again.')+'</p>':'')
       +'</div>';
   }
   el.innerHTML=html;
   for(let i=1;i<=3;i++){const st=relayState(i);if(st.mode==='timer')startCountdown(i)}
 }
-function relayMode(i,m){const st=relayState(i);st.mode=m;save();renderRelays()}
+function relayMode(i,m){const st=relayState(i);st.mode=m;if(m==='timer')st.expired=false;save();renderRelays()}
+function relaySend(i){
+  const st=relayState(i);
+  if(st.mode==='timer'){relaySendTimer(i);return}
+  if(st.mode==='off'){sendCmd('OF_REL'+i+'_LATCH','⚡ REL'+i+' OFF')}
+  else{sendCmd('ON_REL'+i+'_LATCH','⚡ REL'+i+' '+st.mode.toUpperCase())}
+  save();renderRelays();
+}
+function storedTimer(i){const st=relayState(i);const el=k=>$(k+i)?$(k+i).value.trim().padStart(2,'0'):'';const tt=st.timer||{};return{h:el('th')||tt.h||'00',m:el('tm')||tt.m||'00',s:el('ts')||tt.s||'10'}}
+function sendAllTimers(){
+  const parts=[];
+  for(let i=1;i<=3;i++){const st=relayState(i);if(st.mode==='timer'){const tt=storedTimer(i);parts.push('ON_REL'+i+'_TIME_'+tt.h+':'+tt.m+':'+tt.s)}}
+  if(!parts.length){toast(t('هیچ تایمری برنامه‌ریزی نشده است. اول برای رله‌ها TIMER انتخاب کنید.','No timer programmed. Select TIMER for relays first.'),true);return}
+  sendCmd(parts.join(' '),'⏱️ ALL TIMERS ('+parts.length+')');
+}
 function relayCmd(i,kind){
-  const st=relayState(i);clearInterval(relayTimers[i]);
+  const st=relayState(i);st.expired=false;clearInterval(relayTimers[i]);
   if(kind==='on'){st.mode='on';st.remain=0;sendCmd('ON_REL'+i+'_LATCH','⚡ REL'+i+' ON (LATCH)')}
   else if(kind==='latch'){st.mode='latch';st.remain=0;sendCmd('ON_REL'+i+'_LATCH','⚡ REL'+i+' LATCH')}
   else{st.mode='off';st.remain=0;sendCmd('OF_REL'+i+'_LATCH','⚡ REL'+i+' OFF')}
@@ -834,7 +943,8 @@ function relayCmd(i,kind){
 }
 function relaySendTimer(i){
   const h=($('th'+i).value||'00').padStart(2,'0'),m=($('tm'+i).value||'00').padStart(2,'0'),s=($('ts'+i).value||'00').padStart(2,'0');
-  const st=relayState(i);st.mode='timer';st.remain=(+h)*3600+(+m)*60+(+s);save();
+  const total=(+h)*3600+(+m)*60+(+s);if(total<=0){toast(t('مدت تایمر باید بیشتر از صفر باشد.','Timer duration must be > 0.'),true);return}
+  const st=relayState(i);st.mode='timer';st.expired=false;st.timer={h,m,s};st.remain=total;save();
   sendCmd('ON_REL'+i+'_TIME_'+h+':'+m+':'+s,'⏱️ REL'+i+' TIMER '+h+':'+m+':'+s);
   renderRelays();
 }
@@ -846,7 +956,7 @@ function startCountdown(i){
     if(st.remain>0)st.remain--;
     const h=String(Math.floor(st.remain/3600)).padStart(2,'0'),m=String(Math.floor(st.remain%3600/60)).padStart(2,'0'),s=String(st.remain%60).padStart(2,'0');
     if(el)el.textContent=h+':'+m+':'+s;
-    if(st.remain<=0){clearInterval(relayTimers[i]);st.mode='off';sendCmd('OF_REL'+i+'_LATCH','⏱️ REL'+i+' TIMER END → OFF',{direct:false});save();renderRelays();toast(t('تایمر رله '+i+' تمام شد و رله خاموش شد','Relay '+i+' timer ended, relay OFF'))}
+    if(st.remain<=0){clearInterval(relayTimers[i]);st.mode='off';st.expired=true;sendCmd('OF_REL'+i+'_LATCH','⏱️ REL'+i+' TIMER END → OFF',{direct:false});save();renderRelays();toast(t('تایمر رله '+i+' تمام شد — دوباره قابل تنظیم و ارسال است','Relay '+i+' timer ended — it can be set and sent again'))}
   };
   tick();relayTimers[i]=setInterval(tick,1000);
 }
@@ -907,11 +1017,11 @@ function openSettings(){
 function backFromSettings(){go(settingsFrom==='scr-settings'?'scr-user':settingsFrom)}
 function closeSettingsOpen(accId){backFromSettings();setTimeout(()=>{const a=$(accId);if(a){a.open=true;a.scrollIntoView({behavior:'smooth'})}},60)}
 function syncSettingsFields(){
-  const d=dev();renderDeviceSelect();renderAuth();renderZoneNameFields();renderUsers();renderTimers();renderAccessories();
+  const d=dev();renderDeviceSelect();renderAuth();renderZoneNameFields();renderUsers();renderAccessories();fillSimZoneSelect();applyFontSize();
   if(!d)return;
   $('setDeviceName').value=d.name||'';$('setAlarmSim').value=d.alarmSim||'';$('setSmsPass').value=d.smsPass||'00000000';
   $('setOperator').value=d.operator||'ایرانسل';$('setDeviceSelect').value=String(S.active);
-  $('setModel').value=S.installer.model||'';$('setInstallerName').value=S.installer.name||'';$('setInstallerPhone').value=S.installer.phone||'';$('setInstallInfo').value=S.installer.info||'';
+  $('setModel').value=S.installer.model||'';$('setInstallerName').value=S.installer.name||'';$('setInstallerPhone').value=S.installer.phone||'';$('setInstallAddress').value=S.installer.address||S.installer.info||'';$('setInstallNote').value=S.installer.note||'';
   $('newUserName').placeholder=t('نام کاربر','User name');
 }
 function renderDeviceSelect(){
@@ -928,7 +1038,17 @@ function savePhoneSettings(){
 function addNewDevice(){
   if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices.'),true);return}
   savePhoneSettingsSilent();
-  go('scr-register');toast(t('دزدگیر جدید را ثبت کنید (QR یا سریال)','Register the new alarm (QR or serial)'));
+  $('addDeviceBox').classList.remove('hidden');$('ndName').value='';$('ndPhone').value='';$('ndName').focus();
+  $('addDeviceBox').scrollIntoView({behavior:'smooth'});
+}
+function cancelInlineDevice(){$('addDeviceBox').classList.add('hidden');$('ndName').value='';$('ndPhone').value=''}
+function saveInlineDevice(){
+  const name=$('ndName').value.trim(),phone=$('ndPhone').value.trim();
+  if(!name||!phone){toast(t('عنوان و شماره تلفن دزدگیر الزامی است.','Alarm title and phone number are required.'),true);return}
+  if(S.devices.length>=10){toast(t('حداکثر ۱۰ دستگاه مجاز است.','Maximum 10 devices.'),true);return}
+  S.devices.push({id:'VIRON-'+Date.now().toString(36).toUpperCase(),name:name,userMobile:S.devices[S.active]?S.devices[S.active].userMobile:phone,alarmSim:phone,smsPass:$('ndPass').value.trim()||'00000000',operator:$('ndOperator').value,master:S.devices[S.active]?S.devices[S.active].userMobile||phone:phone});
+  S.active=S.devices.length-1;save();cancelInlineDevice();syncSettingsFields();renderDashboard();
+  toast(t('دزدگیر «'+name+'» اضافه و فعال شد ✓','Alarm "'+name+'" added & activated ✓'));
 }
 function savePhoneSettingsSilent(){const d=dev();if(d){d.name=$('setDeviceName').value.trim()||d.name;d.alarmSim=$('setAlarmSim').value.trim();d.smsPass=$('setSmsPass').value.trim()||'00000000';d.operator=$('setOperator').value;save();renderDeviceSelect()}}
 function deleteDevice(){
@@ -950,8 +1070,30 @@ function delAuth(i){S.authorized=S.authorized.filter(a=>a.number);S.authorized.s
 function renderZoneNameFields(){
   $('zoneNameFields').innerHTML=S.zoneNames.map((z,i)=>'<div class="field" style="margin-bottom:8px"><label>'+t('زون ','Zone ')+(i+1)+'</label><input id="zn'+i+'" value="'+escapeHtml(z)+'" placeholder="'+t('مثلاً: چشمی داخل هال','e.g. Hall PIR')+'"></div>').join('');
 }
-function saveZoneNames(){S.zoneNames=S.zoneNames.map((_,i)=>($('zn'+i)?$('zn'+i).value.trim():''));save();renderZones();toast(t('نام زون‌ها ذخیره شد ✓','Zone names saved ✓'))}
+function saveZoneNames(){S.zoneNames=S.zoneNames.map((_,i)=>($('zn'+i)?$('zn'+i).value.trim():''));save();renderZones();fillSimZoneSelect();toast(t('نام زون‌ها ذخیره شد ✓','Zone names saved ✓'))}
+function fillSimZoneSelect(){const sel=$('simZoneNum');if(!sel)return;sel.innerHTML=S.zoneNames.map((z,i)=>'<option value="'+(i+1)+'">📍 '+escapeHtml(z||(t('زون ','Zone ')+(i+1)))+'</option>').join('')}
+function friendlyZone(n){return S.zoneNames[n-1]||(t('زون ','Zone ')+n)}
+function showZoneAlert(n){
+  const name=friendlyZone(n);const box=$('zoneAlert');if(!box)return;
+  box.innerHTML='<b>📍 '+escapeHtml(name)+'</b> '+t('تحریک شد!','was triggered!')+'<br><span class="small">'+t('هشدار تحریک زون سایلنت را دور می‌زند و همیشه نمایش داده می‌شود. (زون ','Zone triggered alerts bypass Silent. (Zone ')+n+')</span>';
+  box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function simulateZoneTrigger(n){
+  if(!n||n<1||n>12)return;
+  showZoneAlert(n);
+  S.log.unshift({time:new Date().toLocaleTimeString('fa-IR'),body:'ZONE '+n+' TRIGGERED',label:'📍 '+friendlyZone(n)+' — '+t('تحریک شد','Triggered'),via:'sms-event',status:t('هشدار نمایش داده شد (دور زدن سایلنت)','Alert shown (bypasses Silent)'),target:dev()?dev().alarmSim:''});
+  S.log=S.log.slice(0,40);save();renderLog();
+  toast('📍 '+friendlyZone(n)+' — '+t('تحریک شد','Triggered'));
+}
+function parseEventSms(){
+  const txt=($('smsParseInput')&&$('smsParseInput').value||'').trim();if(!txt){toast(t('متن پیامک را وارد کنید.','Enter the SMS text.'),true);return}
+  let found=null;
+  const out=txt.replace(/ZONE\s*(\d{1,2})/i,(m,n)=>{found=+n;return '📍 '+friendlyZone(+n)});
+  if(found){showZoneAlert(found);$('smsParseInput').value=out;toast('📍 '+friendlyZone(found))}
+  else toast(t('شماره زونی در متن پیدا نشد.','No zone number found in the text.'),true);
+}
 function renderTimers(){
+  if(!$('timerList'))return;
   $('timerList').innerHTML=S.timers.length?S.timers.map((tm,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(tm.name)+'</span><b dir="ltr">'+escapeHtml(tm.value)+'</b><button class="mini-btn red" onclick="delTimer('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
 }
 function addTimer(){const n=$('timerName').value.trim(),v=$('timerVal').value.trim()||'00:10:00';if(!n){toast(t('نام تایمر را وارد کنید','Enter timer name'),true);return}S.timers.push({name:n,value:v});$('timerName').value='';save();renderTimers()}
@@ -960,9 +1102,17 @@ function renderUsers(){
   const master=dev()?'<div class="set-row"><span class="grow">👑 '+escapeHtml(dev().userMobile)+' (Master Admin)</span><span class="chip">ADMIN</span></div>':'';
   $('userList').innerHTML=master+(S.users.length?S.users.map((u,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(u.name)+' — <span dir="ltr">'+escapeHtml(u.phone)+'</span></span><span class="chip">'+escapeHtml(u.level.toUpperCase())+'</span><button class="mini-btn red" onclick="delUser('+i+')">✕</button></div>').join(''):'<p class="small mt">—</p>');
 }
-function addUser(){const n=$('newUserName').value.trim(),p=$('newUserPhone').value.trim();if(!n||!p){toast(t('نام و شماره کاربر را وارد کنید','Enter user name & phone'),true);return}S.users.push({name:n,phone:p,level:$('newUserLevel').value});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers()}
+function addUser(){const n=$('newUserName').value.trim(),p=$('newUserPhone').value.trim();if(!n||!p){toast(t('نام و شماره ادمین را وارد کنید','Enter admin name & phone'),true);return}if(S.users.length>=10){toast(t('حداکثر ۱۰ ادمین مجاز است.','Maximum 10 admins.'),true);return}S.users.push({name:n,phone:p,level:'admin'});$('newUserName').value='';$('newUserPhone').value='';save();renderUsers()}
 function delUser(i){S.users.splice(i,1);save();renderUsers()}
-function saveInstallerInfo(){S.installer={model:$('setModel').value.trim(),name:$('setInstallerName').value.trim(),phone:$('setInstallerPhone').value.trim(),info:$('setInstallInfo').value.trim()};save();toast(t('اطلاعات نصب ذخیره شد ✓','Installation info saved ✓'))}
+function saveInstallerInfo(){
+  S.installer={model:$('setModel').value.trim(),name:$('setInstallerName').value.trim(),phone:$('setInstallerPhone').value.trim(),address:$('setInstallAddress').value.trim(),note:$('setInstallNote').value.trim(),info:($('setInstallAddress').value.trim()+' '+$('setInstallNote').value.trim()).trim()};
+  save();syncSettingsFields();
+  const body='VIRON INSTALL\nModel: '+S.installer.model+'\nInstaller: '+S.installer.name+'\nPhone: '+S.installer.phone+'\nAddress: '+S.installer.address+'\nNote: '+S.installer.note;
+  const entry={time:new Date().toLocaleTimeString('fa-IR'),body:body,label:t('🔧 ارسال اطلاعات نصب به ۰۹۱۲۰۳۱۰۰۲۰','🔧 Send installation info to 09120310020'),via:'sms',status:t('در حال باز کردن پیامک به ۰۹۱۲۰۳۱۰۰۲۰…','Opening SMS to 09120310020…'),target:'09120310020'};
+  S.log.unshift(entry);S.log=S.log.slice(0,40);save();renderLog();
+  if(S.comm==='sms'){setTimeout(()=>openSmsDirect(entry),60);entry.status=t('برنامه پیامک به ۰۹۱۲۰۳۱۰۰۲۰ باز شد؛ ارسال را تأیید کنید.','SMS app opened to 09120310020; confirm sending.');save();renderLog()}
+  toast(t('اطلاعات نصب ذخیره و برای ارسال پیامک به ۰۹۱۲۰۳۱۰۰۲۰ آماده شد ✓','Installation info saved and ready to SMS to 09120310020 ✓'));
+}
 function renderAccessories(){
   $('accList').innerHTML=S.accessories.length?S.accessories.map((a,i)=>'<div class="set-row"><span class="grow">'+escapeHtml(a.name)+'</span><span class="chip">16CH</span><button class="mini-btn" onclick="showAccChannels('+i+')">'+t('کانال‌ها','Channels')+'</button><button class="mini-btn red" onclick="delAcc('+i+')">✕</button></div>').join(''):'<p class="small">—</p>';
 }
@@ -1004,10 +1154,20 @@ function navGo(k){
 let toastT=null;
 function toast(msg,err){const el=$('toast');el.textContent=msg;el.classList.toggle('err',!!err);el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),4200)}
 
+/* ---------- font size ---------- */
+function applyFontSize(){
+  const app=$('app');if(!app)return;const f=S.fontSize||'m';
+  app.style.zoom=f==='s'?'0.94':f==='l'?'1.08':'1';
+  ['fontS','fontM','fontL'].forEach(id=>{const b=$(id);if(b)b.classList.toggle('on',id==='font'+f.toUpperCase())});
+  const segBtns=document.querySelectorAll('#fontS,#fontM,#fontL');segBtns.forEach(b=>b.classList.remove('on'));const cur=$('font'+f.toUpperCase());if(cur)cur.classList.add('on');
+}
+function setFontSize(f){S.fontSize=f;save();applyFontSize();toast(t('اندازه فونت تغییر کرد','Font size changed'))}
+
 /* ---------- render all / init ---------- */
 function renderAll(){renderDashboard();renderLog();renderSimSeg();buildPad4();if($('scr-settings').classList.contains('active'))syncSettingsFields();$('roleDeviceInfo')&&dev()&&($('roleDeviceInfo').textContent=dev().name+' — '+dev().alarmSim)}
 load();
 if(!S.relaysStates)S.relaysStates={};
+if(S.installer&&!S.installer.address&&S.installer.info)S.installer.address=S.installer.info;
 applyLang();
 if(S.devices.length&&S.active>=0){go('scr-lock');renderDashboard()}else{go('scr-splash')}
 if('Notification'in window&&S.perms.notif&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
@@ -1019,6 +1179,10 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){
 /* Install prompt */
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;toast(t('می‌توانید VIRON را روی گوشی نصب کنید 📲 (از منوی مرورگر ← Add to Home Screen)','You can install VIRON on your phone 📲 (Browser menu ← Add to Home Screen)'))});
+/* جلوگیری از زوم دوبارکلیک در آیفون */
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+applyFontSize();
 </script>
 </body>
 </html>
